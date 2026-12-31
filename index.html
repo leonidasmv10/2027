@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data: blob:;media-src blob:;font-src data:;connect-src 'self';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0718">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<title>2026 → 2027</title>
+<meta name="description" content="Toca para encender.">
+<meta property="og:title" content="2026 → 2027">
+<meta property="og:description" content="Toca para encender.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://leonidasmv10.github.io/2027/luz.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0718'/%3E%3Cg stroke='%23ffd28a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 5v6M16 21v6M5 16h6M21 16h6M8 8l4 4M20 20l4 4M24 8l-4 4M12 20l-4 4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.500' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+html{background:#0b0718}body{margin:0;color:#fbf1e2;font:18px/1.4 system-ui,sans-serif}
+#carga{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:20px;background:#0b0718;text-align:center;padding:30px;transition:opacity .6s}
+#carga svg{width:min(62vw,270px);overflow:visible}#carga path{fill:none;stroke-linecap:round;stroke-width:2.400}#carga .h{stroke:#ffd28a33}#carga .q{stroke:#ffd28a;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset .3s;filter:drop-shadow(0 0 5px #ffb45c)}
+#carga p{margin:0;max-width:17em;min-height:1.4em}#carga.va{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="carga"><svg viewBox="0 0 300 60" aria-hidden="true"><path class="h" pathLength="1000" d="M6 30C46 4 76 56 116 30S186 4 226 30S276 44 294 24"/><path class="q" pathLength="1000" d="M6 30C46 4 76 56 116 30S186 4 226 30S276 44 294 24"/></svg><p id="dice"></p></div>
+<canvas id="cielo"></canvas><canvas id="fuego"></canvas><main id="sala"></main><canvas id="chispas"></canvas>
+<script>
+(async()=>{
+const F={"z":{"a":"29b0d2ea7e2230","n":246403},"p":{"a":"cf56ffbd2875f3","n":498038}}, dice=document.getElementById('dice'), q=document.querySelector('#carga .q'), caja=document.getElementById('carga');
+const di=t=>{dice.textContent=t}, avanza=u=>{q.style.strokeDashoffset=1000*(1-u)};
+let k=decodeURIComponent(location.hash.slice(1)), prueba='';
+const m=k.match(/^([\w-]{22})(?:~([a-d]))?/);
+if(m){k=m[1];prueba=m[2]||'';try{localStorage.setItem('u27.k',k)}catch(e){}}else{k='';try{k=localStorage.getItem('u27.k')||''}catch(e){}}
+if(!k) return di('Al enlace le falta un trozo. Ábrelo desde el mensaje, entero.');
+if(!window.crypto||!crypto.subtle) return di('Este navegador no puede abrirlo. Prueba con Safari o Chrome.');
+let llave;try{const b=atob(k.replace(/-/g,'+').replace(/_/g,'/'));llave=await crypto.subtle.importKey('raw',Uint8Array.from(b,c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])}catch(e){return di('Al enlace le falta un trozo. Ábrelo desde el mensaje, entero.')}
+const abre=b=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},llave,new Uint8Array(b,12));
+const zip='DecompressionStream' in window;
+async function trae(){
+  const f=zip?F.z:F.p, r=await fetch('f/'+f.a);if(!r.ok) throw Error(r.status);
+  if(!r.body||!r.body.getReader) return r.arrayBuffer();
+  const l=r.body.getReader(), P=[];let n=0;for(;;){const {done,value}=await l.read();if(done)break;P.push(value);n+=value.length;avanza(Math.min(1,n/f.n))}
+  const o=new Uint8Array(n);let i=0;for(const p of P){o.set(p,i);i+=p.length}return o.buffer;
+}
+let b;for(let i=0;;i++){try{b=await trae();break}catch(e){if(i>4){di('No hay conexión. Toca para probar otra vez.');await new Promise(ok=>caja.onclick=ok);caja.onclick=null;di('');i=0}else await new Promise(ok=>setTimeout(ok,900*(i+1)))}}
+let t;try{let x=await abre(b);if(zip) x=await new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();t=JSON.parse(new TextDecoder().decode(x))}catch(e){return di('Al enlace le falta un trozo. Ábrelo desde el mensaje, entero.')}
+window.ABRE=abre;window.PRUEBA=prueba;
+const s=document.createElement('style');s.textContent=t.css;document.head.append(s);
+if(document.fonts) await Promise.race([Promise.all(['400 20px Bodoni','400 16px Alegreya'].map(f=>document.fonts.load(f))).catch(()=>{}),new Promise(ok=>setTimeout(ok,1500))]);
+const j=document.createElement('script');j.textContent=t.js;document.body.append(j);
+caja.classList.add('va');setTimeout(()=>caja.remove(),700);
+})();
+</script>
+</body>
+</html>
